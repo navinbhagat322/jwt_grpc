@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcServer";
+
+package greet;
+
+// Authentication service
+service Auth {
+  rpc Login (LoginRequest) returns (LoginReply);
+}
+
+// Greeter service
+service Greeter {
+  rpc SayHello (HelloRequest) returns (HelloReply);
+  rpc GetSecureData (DataRequest) returns (DataReply);
+}
+
+// Auth messages
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginReply {
+  string token = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Greeter messages
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}
+
+message DataRequest {
+  string id = 1;
+}
+
+message DataReply {
+  string data = 1;
+}
